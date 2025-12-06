@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanStar | Профессиональный Клининг в Астане и Алматы</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* ======================================= */
+        /* === 1. Глобальные Стили и Шрифты === */
+        /* ======================================= */
+        :root {
+            --main-blue: #0096C7; /* Основной чистый синий */
+            --accent-green: #2ecc71; /* Акцентный зеленый (WhatsApp) */
+            --dark-navy: #1C3144; /* Темно-синий для футера/шапки */
+            --light-bg: #F5F7FA;
+            --text-color: #34495e;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            overflow-x: hidden; /* Предотвращает горизонтальный скролл от анимаций */
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: auto;
+            padding: 20px 0;
+        }
+        
+        h2 {
+            font-size: 2.5em;
+            color: var(--dark-navy);
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--main-blue);
+            margin: 10px auto 0;
+        }
+
+        /* ======================================= */
+        /* === 2. Header и Навигация === */
+        /* ======================================= */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .logo {
+            float: left;
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--dark-navy);
+            padding: 10px 0;
+        }
+
+        header nav {
+            float: right;
+            padding: 15px 0;
+        }
+
+        header nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 15px;
+            margin-left: 25px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        header nav a:hover {
+            color: var(--main-blue);
+            border-bottom: 2px solid var(--main-blue);
+        }
+
+        /* Языковой переключатель */
+        .lang-switch {
+            float: right;
+            padding: 15px 0 0 20px;
+        }
+        .lang-switch button {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: 5px;
+            opacity: 0.6;
+            transition: opacity 0.3s, color 0.3s;
+        }
+        .lang-switch button.active,
+        .lang-switch button:hover {
+            color: var(--main-blue);
+            opacity: 1;
+        }
+
+        /* ======================================= */
+        /* === 3. Hero Секция (Главный экран) === */
+        /* ======================================= */
+        .hero {
+            height: 60vh;
+            min-height: 400px;
+            background: linear-gradient(rgba(0, 150, 199, 0.7), rgba(0, 150, 199, 0.7)), url('https://images.unsplash.com/photo-1543269865-cbe42618c7c9') no-repeat center center/cover;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            animation: slideIn 1s ease-out;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+        }
+
+        .btn-cta {
+            background: var(--accent-green);
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.3s;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+            display: inline-block;
+        }
+
+        .btn-cta:hover {
+            background: #27ae60; 
+            transform: scale(1.05) translateY(-2px); 
+        }
+
+        /* ======================================= */
+        /* === 4. Карточки Услуг (Clean Cards) === */
+        /* ======================================= */
+        .services-grid {
+            padding: 20px 0 60px;
+        }
+
+        .service-card-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            flex: 1 1 300px;
+            text-align: left;
+            border-left: 5px solid var(--main-blue);
+            transition: all 0.3s ease;
+            animation: cardFadeIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+        .service-card:nth-child(4) { animation-delay: 0.4s; }
+
+
+        .service-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            border-left: 5px solid var(--accent-green);
+        }
+
+        .service-card i {
+            font-size: 3.5em;
+            color: var(--main-blue);
+            margin-bottom: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover i {
+            transform: rotate(5deg) scale(1.1);
+        }
+        
+        /* ======================================= */
+        /* === 5. Секция Преимуществ === */
+        /* ======================================= */
+        .advantages {
+            background: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+        }
+        
+        .adv-grid {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .adv-item {
+            flex: 1 1 200px;
+            padding: 20px;
+            transition: background 0.3s;
+            border-radius: 8px;
+        }
+        
+        .adv-item:hover {
+            background: var(--light-bg);
+        }
+        
+        .adv-item i {
+            font-size: 3em;
+            color: var(--accent-green);
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        /* ======================================= */
+        /* === 6. Контакты и Футер === */
+        /* ======================================= */
+        .contact-info {
+            background: var(--dark-navy);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .contact-info a {
+            color: var(--main-blue);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: bold;
+        }
+
+        .contact-info a:hover {
+            color: white;
+        }
+        
+        .contact-details {
+            margin-top: 20px;
+        }
+
+        .contact-details p {
+            margin: 5px 0;
+            font-size: 1.1em;
+        }
+        
+        /* Кнопка WhatsApp (Floating) */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: popIn 0.5s ease-out, shake 4s infinite 2s;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        /* ======================================= */
+        /* === 7. Анимации и Мультиязычность === */
+        /* ======================================= */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes cardFadeIn {
+            to { opacity: 1; }
+        }
+        
+        @keyframes pulse {
+          0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.4); }
+          70% { box-shadow: 0 0 0 20px rgba(46, 204, 113, 0); }
+          100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            20%, 60% { transform: rotate(-8deg); }
+            40%, 80% { transform: rotate(8deg); }
+        }
+
+        .lang-content { 
+            display: none; 
+        }
+        .lang-content.active { 
+            display: block; 
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5em; }
+            .hero p { font-size: 1.1em; }
+            header nav { display: none; } /* Скрыть меню для простоты, оставить только переключатель */
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">Clean<span style="color: var(--main-blue);">Star</span></div>
+            
+            <div class="lang-switch">
+                <button onclick="setLang('ru')" class="active">РУС</button>
+                <button onclick="setLang('kk')">КАЗ</button>
+                <button onclick="setLang('en')">ENG</button>
+            </div>
+
+            <nav>
+                <a href="#services">Услуги</a>
+                <a href="#advantages">Преимущества</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+            <div style="clear: both;"></div>
+        </div>
+    </header>
+
+    <div id="lang-ru" class="lang-content active">
+        
+        <section class="hero">
+            <div class="container">
+                <h1>Идеальная Чистота: Профессиональный Клининг в Астане и Алматы</h1>
+                <p>Мы преображаем пространства, используя только экологичные и безопасные методы.</p>
+                <a href="tel:+77077077007" class="btn-cta">📞 Заказать расчёт стоимости</a>
+            </div>
+        </section>
+
+        <section id="services" class="services-grid container">
+            <h2>Наши Основные Услуги</h2>
+            <div class="service-card-wrapper">
+                
+                <div class="service-card">
+                    <i class="fas fa-broom"></i>
+                    <h3>Генеральная Уборка</h3>
+                    <p>Тщательная очистка от пола до потолка, включая кухни, санузлы и влажная уборка мебели.</p>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-city"></i>
+                    <h3>Уборка После Ремонта</h3>
+                    <p>Быстрое и эффективное удаление строительной пыли, клея, затирки и других следов ремонта.</p>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-hand-sparkles"></i>
+                    <h3>Регулярный Клининг</h3>
+                    <p>Еженедельное или ежемесячное поддержание идеальной чистоты в вашем доме или офисе.</p>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-window-maximize"></i>
+                    <h3>Мытьё Окон и Фасадов</h3>
+                    <p>Профессиональное мытьё стекол на любой высоте с использованием безопасных растворов.</p>
+                </div>
+
+            </div>
+        </section>
+        
+        <section id="advantages" class="advantages">
+            <div class="container">
+                <h2>Наши Главные Преимущества</h2>
+                <div class="adv-grid">
+                    <div class="adv-item">
+                        <i class="fas fa-leaf"></i>
+                        <h3>ЭКО-Средства</h3>
+                        <p>Используем только биоразлагаемую и гипоаллергенную химию.</p>
+                    </div>
+                    <div class="adv-item">
+                        <i class="fas fa-users-cog"></i>
+                        <h3>Проверенный Персонал</h3>
+                        <p>Наши клинеры проходят строгое обучение и проверку безопасности.</p>
+                    </div>
+                    <div class="adv-item">
+                        <i class="fas fa-medal"></i>
+                        <h3>Гарантия Качества</h3>
+                        <p>Если что-то не так — мы переделаем бесплатно в течение 24 часов.</p>
+                    </div>
+                    <div class="adv-item">
+                        <i class="fas fa-truck-moving"></i>
+                        <h3>Быстрый Выезд</h3>
+                        <p>Работаем в двух столицах: Астана и Алматы. Приедем в течение часа.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="lang-kk" class="lang-content">
+        <section class="hero">
+            <div class="container">
+                <h1>Тамаша Тазалық: Астана мен Алматыдағы Кәсіби Клининг</h1>
+                <p>Біз тек экологиялық таза және қауіпсіз әдістерді қолдана отырып, кеңістікті өзгертеміз.</p>
+                <a href="tel:+77077077007" class="btn-cta">📞 Қызмет құнын есептеуге тапсырыс беру</a>
+            </div>
+        </section>
+
+        <section class="services-grid container">
+            <h2>Біздің Негізгі Қызметтеріміз</h2>
+            <div class="service-card-wrapper">
+                
+                <div class="service-card">
+                    <i class="fas fa-broom"></i>
+                    <h3>Жалпы Тазалау</h3>
+                    <p>Еденнен төбеге дейін мұқият тазалау, оның ішінде ас үй, санитарлық тораптар және жиһазды дымқыл тазалау.</p>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-city"></i>
+                    <h3>Жөндеуден Кейінгі Тазалау</h3>
+                    <p>Құрылыс шаңын, желімді, сылақты және жөндеудің басқа іздерін жылдам және тиімді жою.</p>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-hand-sparkles"></i>
+                    <h3>Тұрақты Клининг</h3>
+                    <p>Сіздің үйіңізде немесе кеңсеңізде апта сайынғы немесе ай сайынғы тамаша тазалықты қолдау.</p>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-window-maximize"></i>
+                    <h3>Терезе және Қасбет Жуу</h3>
+                    <p>Қауіпсіз ерітінділерді қолдана отырып, кез келген биіктіктегі әйнектерді кәсіби жуу.</p>
+                </div>
+
+            </div>
+        </section>
+        
+        <section class="advantages">
+            <div class="container">
+                <h2>Біздің Басты Артықшылықтарымыз</h2>
+                <div class="adv-grid">
+                    <div class="adv-item">
+                        <i class="fas fa-leaf"></i>
+                        <h3>ЭКО-Құралдар</h3>
+                        <p>Тек биоыдыратын және гипоаллергенді химикаттарды қолданамыз.</p>
+                    </div>
+                    <div class="adv-item">
+                        <i class="fas fa-users-cog"></i>
+                        <h3>Тексерілген Қызметкерлер</h3>
+                        <p>Біздің клинерлеріміз қатаң оқытудан және қауіпсіздік тексеруінен өтеді.</p>
+                    </div>
+                    <div class="adv-item">
+                        <i class="fas fa-medal"></i>
+                        <h3>Сапа Кепілдігі</h3>
+                        <p>Егер бірдеңе дұрыс болмаса — біз 24 сағат ішінде тегін қайта жасаймыз.</p>
+                    </div>
+                    <div class="adv-item">
+                        <i class="fas fa-truck-moving"></i>
+                        <h3>Жылдам Шығу</h3>
+                        <p>Екі астанада жұмыс істейміз: Астана және Алматы. Бір сағат ішінде келеміз.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="lang-en" class="lang-content">
+        <section class="hero">
+            <div class="container">
+                <h1>Perfect Cleanliness: Professional Cleaning in Astana and Almaty</h1>
+                <p>We transform spaces using only eco-friendly and safe methods.</p>
+                <a href="tel:+77077077007" class="btn-cta">📞 Request a Quote Now</a>
+            </div>
+        </section>
+
+        <section class="services-grid container">
+            <h2>Our Main Services</h2>
+            <div class="service-card-wrapper">
+                
+                <div class="service-card">
+                    <i class="fas fa-broom"></i>
+                    <h3>Deep Cleaning</h3>
+                    <p>Thorough cleaning from floor to ceiling, including kitchens, bathrooms, and wet furniture cleaning.</p>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-city"></i>
+                    <h3>Post-Construction Cleaning</h3>
+                    <p>Fast and effective removal of construction dust, glue, grout, and other renovation residues.</p>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-hand-sparkles"></i>
+                    <h3>Regular Cleaning</h3>
+                    <p>Weekly or monthly maintenance of perfect cleanliness in your home or office.</p>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-window-maximize"></i>
+                    <h3>Window and Facade Washing</h3>
+                    <p>Professional washing of glass at any height using safe solutions.</p>
+                </div>
+
+            </div>
+        </section>
+        
+        <section class="advantages">
+            <div class="container">
+                <h2>Our Main Advantages</h2>
+                <div class="adv-grid">
+                    <div class="adv-item">
+                        <i class="fas fa-leaf"></i>
+                        <h3>ECO-Friendly Products</h3>
+                        <p>We only use biodegradable and hypoallergenic cleaning chemistry.</p>
+                    </div>
+                    <div class="adv-item">
+                        <i class="fas fa-users-cog"></i>
+                        <h3>Vetted Personnel</h3>
+                        <p>Our cleaners undergo strict training and security checks.</p>
+                    </div>
+                    <div class="adv-item">
+                        <i class="fas fa-medal"></i>
+                        <h3>Quality Guarantee</h3>
+                        <p>If something is wrong, we'll re-clean it for free within 24 hours.</p>
+                    </div>
+                    <div class="adv-item">
+                        <i class="fas fa-truck-moving"></i>
+                        <h3>Fast Deployment</h3>
+                        <p>We operate in two capitals: Astana and Almaty. We arrive within an hour.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="contacts" class="contact-info">
+        <div class="container">
+            <h2>📞 Контакты / Contacts / Байланыс</h2>
+            <p><strong>Города Обслуживания:</strong> г.Астана, г.Алматы</p>
+            <div class="contact-details">
+                <p>
+                    <i class="fas fa-phone-alt"></i> 
+                    Телефон: <a href="tel:+77077077007">+7 (707) 707-70-07</a>
+                </p>
+                <p>
+                    <i class="fas fa-envelope"></i> 
+                    Email: <a href="mailto:info@cleanstar.kz">info@cleanstar.kz</a> (для примера)
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <a href="https://wa.me/77077077007" class="whatsapp-float" target="_blank" title="Написать в WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        function setLang(lang) {
+            // Скрытие/Отображение контента
+            document.querySelectorAll('.lang-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.getElementById('lang-' + lang).classList.add('active');
+            
+            // Активация кнопки
+            document.querySelectorAll('.lang-switch button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`.lang-switch button[onclick*="'${lang}'"]`).classList.add('active');
+
+            // Обновление атрибута lang
+            document.documentElement.setAttribute('lang', lang);
+        }
+        
+        // Установка языка по умолчанию при загрузке (Русский)
+        document.addEventListener('DOMContentLoaded', () => setLang('ru'));
+    </script>
+
+</body>
+</html>
