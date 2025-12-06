@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CleanStar | Премиум Клининг в Астане и Алматы</title>
+    <title id="page-title">CleanStar | Премиум Клининг</title>
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     
@@ -11,72 +11,64 @@
     
     <style>
         /* ======================================= */
-        /* === 1. Глобальные Стили и Glassmorphism === */
+        /* === 1. Глобальные Стили и Дизайн === */
         /* ======================================= */
         :root {
-            --primary-light: #5B9EFF; 
-            --primary-dark: #0F5E97; 
-            --accent-green: #2ecc71; 
-            --text-color: #1a237e; 
-            --light-bg: #E3F2FD; 
+            --primary-color: #00BCD4; /* Чистый бирюзовый (Clean Tech) */
+            --secondary-color: #00796B; /* Темный акцент для фона */
+            --accent-color: #FFC107; /* Желтый для деталей */
+            --text-dark: #263238; 
+            --text-light: #E0F7FA;
+            --bg-light: #FAFAFA;
         }
 
         body {
-            /* Использование Montserrat */
-            font-family: 'Montserrat', sans-serif; 
+            font-family: 'Montserrat', sans-serif;
             line-height: 1.6;
             margin: 0;
             padding: 0;
-            background-color: var(--light-bg);
-            color: var(--text-color);
-            background-image: url('https://images.unsplash.com/photo-1558232490-50d4d7a8c3d0'); 
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            /* Фон: Мозаика чистоты */
+            background-image: url('https://images.unsplash.com/photo-1543269865-cbe42618c7c9?auto=format&fit=crop&w=1920&q=80'); /* Замените на свое изображение */
             background-size: cover;
             background-attachment: fixed;
+            background-position: center;
             overflow-x: hidden;
+        }
+
+        .overlay-bg {
+            /* Полупрозрачный слой поверх фона для читаемости */
+            background-color: rgba(255, 255, 255, 0.95);
+            min-height: 100vh;
         }
 
         .container {
             width: 90%;
-            max-width: 1400px;
+            max-width: 1300px;
             margin: auto;
             padding: 20px 0;
         }
         
-        /* Эффект Glassmorphism для секций */
-        .glass-section {
-            background: rgba(255, 255, 255, 0.7); 
-            backdrop-filter: blur(10px); 
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
-            padding: 60px 40px;
-            margin: 40px 0;
-            transition: transform 0.3s ease;
-        }
-        
-        .glass-section:hover {
-            transform: translateY(-5px);
+        section {
+            padding: 60px 0;
         }
 
         h2 {
-            font-size: 2.8em;
-            color: var(--primary-dark);
+            font-size: 2.5em;
+            color: var(--primary-color);
             text-align: center;
             margin-bottom: 50px;
             text-transform: uppercase;
-            font-weight: 900; /* Более жирный для акцента */
+            font-weight: 800;
         }
-
-        /* ... ОСТАЛЬНЫЕ СТИЛИ (Header, Hero, Cards, Contacts) БЕЗ ИЗМЕНЕНИЙ ... */
 
         /* ======================================= */
         /* === 2. Header и Навигация === */
         /* ======================================= */
         header {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(8px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -84,74 +76,70 @@
 
         header .logo {
             float: left;
-            font-size: 2.2em;
+            font-size: 2em;
             font-weight: 900;
-            color: var(--primary-dark);
-            padding: 10px 0;
+            color: var(--text-dark);
+            padding: 15px 0;
         }
         
         header .logo span {
-            color: var(--primary-light);
+            color: var(--primary-color);
         }
 
         header nav {
             float: right;
-            padding: 15px 0;
+            padding: 20px 0;
         }
 
         header nav a {
-            color: var(--text-color);
+            color: var(--text-dark);
             text-decoration: none;
-            font-size: 16px;
+            font-size: 15px;
             margin-left: 30px;
-            position: relative;
-            transition: color 0.3s;
-        }
-        
-        header nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 3px;
-            background-color: var(--primary-light);
-            transition: width 0.3s ease-out;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
         }
 
-        header nav a:hover::after {
-            width: 100%;
+        header nav a:hover {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
         }
 
         /* Языковой переключатель */
+        .lang-switch {
+            float: right;
+            padding: 15px 0 0 20px;
+        }
         .lang-switch button {
             background: none;
-            border: none;
-            color: var(--text-color);
-            font-weight: 700;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            font-weight: bold;
             cursor: pointer;
-            margin-left: 10px;
-            padding: 5px 10px;
-            border-radius: 5px;
+            margin-left: 8px;
+            padding: 6px 12px;
+            border-radius: 20px;
             transition: all 0.3s;
         }
         .lang-switch button.active {
-            background: var(--primary-light);
+            background: var(--primary-color);
             color: white;
-            box-shadow: 0 4px 10px rgba(91, 158, 255, 0.5);
+            box-shadow: 0 4px 10px rgba(0, 188, 212, 0.5);
         }
 
         /* ======================================= */
-        /* === 3. Hero Секция (Сложный макет) === */
+        /* === 3. Hero Секция (Сложная структура) === */
         /* ======================================= */
-        .hero-section {
-            background: linear-gradient(135deg, rgba(91, 158, 255, 0.8), rgba(0, 150, 255, 0.8));
+        .hero {
+            background: linear-gradient(90deg, var(--primary-color) 0%, rgba(0, 188, 212, 0.8) 100%);
             color: white;
-            padding: 100px 0;
-            min-height: 500px;
+            padding: 80px 0;
+            margin-top: -1px; /* Для визуального слияния с header */
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%); /* Наклон снизу */
         }
         
-        .hero-flex {
+        .hero-content {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -159,59 +147,52 @@
         }
         
         .hero-text {
-            flex: 2;
-            animation: fadeIn 1.2s ease-out;
+            flex: 1;
+            padding-right: 20px;
         }
 
         .hero h1 {
-            font-size: 3.8em;
-            margin-bottom: 15px;
-            font-weight: 900;
-            line-height: 1.1;
+            font-size: 3.5em;
+            color: white;
             text-align: left;
         }
 
         .hero p {
-            font-size: 1.4em;
+            font-size: 1.3em;
             opacity: 0.9;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
             text-align: left;
         }
-        
-        .hero-image-mockup {
+
+        .hero-image {
             flex: 1;
-            background: url('https://images.unsplash.com/photo-1581578731548-264670034635') no-repeat center center/cover;
+            min-height: 350px;
+            background: url('https://images.unsplash.com/photo-1579487785973-74d2ca7ab43e') no-repeat center center/cover; /* Клининг с оборудованием */
             border-radius: 10px;
-            height: 350px;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
-            transform: rotate(3deg);
-            transition: transform 0.5s;
-        }
-        
-        .hero-image-mockup:hover {
-            transform: rotate(0deg) scale(1.03);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: fadeInRight 1s ease-out;
         }
 
         .btn-cta {
-            background: var(--accent-green);
-            color: white;
-            padding: 18px 40px;
+            background: var(--accent-color);
+            color: var(--text-dark);
+            padding: 15px 35px;
             text-decoration: none;
             border-radius: 50px;
-            font-size: 1.2em;
-            font-weight: bold;
-            transition: background 0.3s, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.6);
+            font-size: 1.1em;
+            font-weight: 700;
+            transition: background 0.3s, transform 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.5);
             display: inline-block;
         }
 
         .btn-cta:hover {
-            background: #27ae60; 
-            transform: scale(1.1); 
+            background: #FFD700; 
+            transform: translateY(-3px);
         }
 
         /* ======================================= */
-        /* === 4. Карточки Услуг (3D-эффект) === */
+        /* === 4. Карточки Услуг (Необычный Стиль) === */
         /* ======================================= */
         .services-grid {
             display: flex;
@@ -221,95 +202,106 @@
         }
 
         .service-card {
-            flex: 1 1 280px;
-            background: rgba(255, 255, 255, 0.9);
-            padding: 30px;
+            flex: 1 1 250px;
+            background: white;
+            padding: 40px 20px;
             border-radius: 15px;
-            border-bottom: 5px solid var(--primary-light);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
             text-align: center;
-            transition: all 0.4s;
-            transform-style: preserve-3d;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary-color);
+            transition: height 0.4s ease;
         }
 
         .service-card:hover {
-            transform: perspective(1000px) rotateY(5deg) translateY(-10px);
-            border-bottom: 5px solid var(--accent-green);
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .service-card:hover::before {
+            height: 100%;
+            opacity: 0.2;
         }
 
         .service-card i {
-            font-size: 4em;
-            color: var(--primary-light);
+            font-size: 3.5em;
+            color: var(--primary-color);
             margin-bottom: 15px;
-            animation: bounceIn 1s ease-out;
+            transition: color 0.4s;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .service-card:hover i {
+            color: var(--secondary-color);
         }
         
         /* ======================================= */
-        /* === 5. Отзывы (Testimonials) === */
+        /* === 5. Секция Преимуществ (Минимум пустоты) === */
         /* ======================================= */
-        .testimonials-grid {
+        .features-section {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+        }
+
+        .features-grid {
             display: flex;
+            justify-content: space-around;
             flex-wrap: wrap;
-            gap: 30px;
-            justify-content: center;
-        }
-        
-        .review-card {
-            flex: 1 1 300px;
-            padding: 25px;
-            background: rgba(255, 255, 255, 0.9);
-            border-left: 3px solid var(--primary-dark);
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            font-style: italic;
-            transition: background 0.3s;
+            text-align: center;
         }
 
-        .review-card:hover {
-            background: rgba(255, 255, 255, 1);
+        .feature-item {
+            flex: 1 1 200px;
+            padding: 20px;
         }
-        
-        .review-card .stars {
-            color: gold;
+
+        .feature-item i {
+            font-size: 2.5em;
+            color: var(--accent-color);
             margin-bottom: 10px;
+            animation: pulse 2s infinite;
         }
         
-        .review-card .author {
-            margin-top: 15px;
-            font-style: normal;
-            font-weight: bold;
-            color: var(--primary-dark);
-        }
-
-
         /* ======================================= */
         /* === 6. Контакты и Футер === */
         /* ======================================= */
         .contact-info {
-            background: var(--primary-dark);
+            background: var(--secondary-color);
             color: white;
-            padding: 50px 0;
+            padding: 40px 0;
             text-align: center;
-            border-top: 5px solid var(--primary-light);
         }
 
         .contact-info a {
-            color: var(--primary-light);
+            color: var(--primary-color);
             font-weight: bold;
             transition: color 0.3s;
         }
         
-        /* Кнопка WhatsApp (Floating) */
+        /* Кнопка WhatsApp */
         .whatsapp-float {
             position: fixed;
             width: 60px;
             height: 60px;
-            bottom: 40px;
-            right: 40px;
+            bottom: 30px;
+            right: 30px;
             background-color: #25d366;
             color: #FFF;
-            border-radius: 50px;
-            text-align: center;
+            border-radius: 50%;
             font-size: 30px;
             box-shadow: 0 4px 15px rgba(37, 211, 102, 0.7);
             z-index: 1000;
@@ -317,295 +309,304 @@
             align-items: center;
             justify-content: center;
             animation: popIn 0.5s ease-out, shake 4s infinite 2s;
-            transition: transform 0.3s;
-        }
-
-        .whatsapp-float:hover {
-            transform: scale(1.15) rotate(5deg);
         }
 
         /* ======================================= */
-        /* === 7. Анимации и Адаптивность === */
+        /* === 7. Анимации и Адаптивность (Mobile First) === */
         /* ======================================= */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateX(-50px); }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(50px); }
             to { opacity: 1; transform: translateX(0); }
         }
         
-        @keyframes bounceIn {
-          0% { transform: scale(0.1); opacity: 0; }
-          60% { transform: scale(1.2); opacity: 1; }
-          100% { transform: scale(1); }
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            20%, 60% { transform: rotate(-8deg); }
+            40%, 80% { transform: rotate(8deg); }
         }
 
-        /* Адаптивность */
-        @media (max-width: 992px) {
-            .hero-flex {
-                flex-direction: column;
-                text-align: center;
-            }
-            .hero h1 { text-align: center; font-size: 3em; }
+        /* Адаптивность для мобильных */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em !important; text-align: center !important; }
+            h2 { font-size: 2em; }
+            .hero-content { flex-direction: column; text-align: center; }
+            .hero-image { display: none; } /* Скрыть изображение на мобильных для экономии места */
             .hero p { text-align: center; }
-            .hero-image-mockup { display: none; } 
-            .glass-section { padding: 40px 20px; }
-            header nav { display: none; }
+            header nav { display: none; } /* Скрыть основное меню на мобильных */
+            .lang-switch { padding: 10px 0 0 10px; }
+            .whatsapp-float { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 25px; }
         }
     </style>
 </head>
 <body>
-
+<div class="overlay-bg">
     <header>
         <div class="container">
-            <div class="logo">Clean<span>Star</span></div>
+            <div class="logo">Clean<span style="color: var(--primary-color);">Star</span></div>
             
-            <div class="lang-switch" style="float: right;">
-                <button onclick="setLang('ru')" class="active">РУС</button>
-                <button onclick="setLang('kk')">КАЗ</button>
-                <button onclick="setLang('en')">ENG</button>
+            <div class="lang-switch">
+                <button onclick="setLang('ru')" id="lang-btn-ru" class="active">РУС</button>
+                <button onclick="setLang('kk')" id="lang-btn-kk">КАЗ</button>
+                <button onclick="setLang('en')" id="lang-btn-en">ENG</button>
             </div>
 
             <nav>
-                <a href="#services">Услуги</a>
-                <a href="#reviews">Отзывы</a>
-                <a href="#contacts">Контакты</a>
+                <a href="#services" id="nav-services">Услуги</a>
+                <a href="#features" id="nav-features">Почему мы</a>
+                <a href="#contacts" id="nav-contacts">Контакты</a>
             </nav>
             <div style="clear: both;"></div>
         </div>
     </header>
 
-    <div id="lang-ru" class="lang-content active">
-        
-        <section class="hero-section">
-            <div class="container hero-flex">
-                <div class="hero-text">
-                    <h1>Ваш Дом Заслуживает Блеска: Премиум Клининг</h1>
-                    <p>Профессиональные услуги уборки в **Астане** и **Алматы**. Мы приносим чистоту, которая видна и ощущается.</p>
-                    <a href="tel:+77077077007" class="btn-cta"><i class="fas fa-magic"></i> Получить чистую оценку</a>
-                </div>
-                <div class="hero-image-mockup"></div>
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1 id="hero-title">Идеальная Чистота: Технологии и Забота</h1>
+                <p id="hero-text">Профессиональный клининг в Астане и Алматы. Используем инновационные методы и ЭКО-средства.</p>
+                <a href="https://wa.me/77077077007" class="btn-cta" id="hero-cta"><i class="fab fa-whatsapp"></i> Заказать через WhatsApp</a>
             </div>
-        </section>
+            <div class="hero-image"></div>
+        </div>
+    </section>
 
-        <section id="services" class="glass-section container">
-            <h2>Наши Услуги — Ваш Комфорт</h2>
+    <section id="services">
+        <div class="container">
+            <h2 id="services-heading">Наши Технологичные Услуги</h2>
             <div class="services-grid">
                 
                 <div class="service-card">
-                    <i class="fas fa-broom"></i>
-                    <h3>Элитная Генеральная Уборка</h3>
-                    <p>Детализированная очистка, включая парогенератор, дезинфекцию и полировку поверхностей.</p>
+                    <i class="fas fa-microscope"></i>
+                    <h3 id="service-1-title">Глубокая Дезинфекция</h3>
+                    <p id="service-1-text">Уничтожение 99.9% бактерий парогенераторами и УФ-лампами.</p>
                 </div>
 
                 <div class="service-card">
-                    <i class="fas fa-chair"></i>
-                    <h3>Химчистка Мебели и Ковров</h3>
-                    <p>Глубокое удаление пятен и запахов, восстановление цвета с помощью профессионального оборудования.</p>
+                    <i class="fas fa-robot"></i>
+                    <h3 id="service-2-title">Очистка После Ремонта</h3>
+                    <p id="service-2-text">Роботизированное удаление строительной пыли и сложных загрязнений.</p>
                 </div>
 
                 <div class="service-card">
-                    <i class="fas fa-hard-hat"></i>
-                    <h3>Послестроительный Клининг</h3>
-                    <p>Удаление самых сложных загрязнений после ремонта, подготовка объекта "под ключ".</p>
+                    <i class="fas fa-couch"></i>
+                    <h3 id="service-3-title">ЭКО-Химчистка Мебели</h3>
+                    <p id="service-3-text">Бережное удаление пятен гипоаллергенными биоразлагаемыми средствами.</p>
                 </div>
                 
                 <div class="service-card">
                     <i class="fas fa-building"></i>
-                    <h3>Корпоративный Клининг</h3>
-                    <p>Полный комплекс ежедневного обслуживания офисов, банков и торговых площадей.</p>
+                    <h3 id="service-4-title">Поддержание Офисов</h3>
+                    <p id="service-4-text">Ежедневный клининг коммерческих площадей по гибкому графику.</p>
                 </div>
 
             </div>
-        </section>
-        
-        <section id="reviews" class="glass-section container">
-            <h2>Что Говорят Клиенты?</h2>
-            <div class="testimonials-grid">
-                <div class="review-card">
-                    <div class="stars">★★★★★</div>
-                    <p>"Квартира буквально засияла! Команда работает быстро, очень аккуратно, а запах свежести держится долго. Спасибо, CleanStar!"</p>
-                    <p class="author">— Асель К., г. Астана</p>
+        </div>
+    </section>
+    
+    <section id="features" class="features-section">
+        <div class="container">
+            <h2 id="features-heading" style="color: white;">Преимущества CleanStar</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fas fa-recycle"></i>
+                    <h3 id="feature-1-title">Экологичность</h3>
+                    <p id="feature-1-text">100% безопасные ЭКО-средства.</p>
                 </div>
-                <div class="review-card">
-                    <div class="stars">★★★★★</div>
-                    <p>"Заказывали уборку после ремонта. Результат превзошел ожидания. Ни пылинки, ни пятна краски. Настоящие профессионалы!"</p>
-                    <p class="author">— Данияр М., г. Алматы</p>
+                <div class="feature-item">
+                    <i class="fas fa-clock"></i>
+                    <h3 id="feature-2-title">Пунктуальность</h3>
+                    <p id="feature-2-text">Прибытие точно в оговоренное время.</p>
                 </div>
-                <div class="review-card">
-                    <div class="stars">★★★★★</div>
-                    <p>"Лучшие ЭКО-средства! Это было для нас критично. Все чисто и безопасно для детей. Рекомендую!"</p>
-                    <p class="author">— Елена Р., г. Астана</p>
+                <div class="feature-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3 id="feature-3-title">Страховка</h3>
+                    <p id="feature-3-text">Полная материальная ответственность.</p>
                 </div>
-            </div>
-        </section>
-    </div>
-
-    <div id="lang-kk" class="lang-content">
-        <section class="hero-section">
-            <div class="container hero-flex">
-                <div class="hero-text">
-                    <h1>Сіздің Үйіңіз Жарқырауға Лайық: Премиум Клининг</h1>
-                    <p>**Астана** мен **Алматыдағы** кәсіби тазалау қызметтері. Біз көрінетін және сезілетін тазалықты әкелеміз.</p>
-                    <a href="tel:+77077077007" class="btn-cta"><i class="fas fa-magic"></i> Таза бағаны алу</a>
-                </div>
-                <div class="hero-image-mockup"></div>
-            </div>
-        </section>
-
-        <section id="services-kk" class="glass-section container">
-            <h2>БІЗДІҢ ҚЫЗМЕТТЕР — СІЗДІҢ ЫҢҒАЙЛЫЛЫҒЫҢЫЗ</h2>
-            <div class="services-grid">
-                
-                <div class="service-card">
-                    <i class="fas fa-broom"></i>
-                    <h3>Элиталық Жалпы Тазалау</h3>
-                    <p>Бу генераторын, дезинфекцияны және беттерді жылтыратуды қоса алғанда, егжей-тегжейлі тазалау.</p>
-                </div>
-
-                <div class="service-card">
-                    <i class="fas fa-chair"></i>
-                    <h3>Жиһаз бен Кілемді Химиялық Тазалау</h3>
-                    <p>Кәсіби жабдықтарды пайдалана отырып, дақтар мен иістерді терең кетіру, түсін қалпына келтіру.</p>
-                </div>
-
-                <div class="service-card">
-                    <i class="fas fa-hard-hat"></i>
-                    <h3>Құрылыстан Кейінгі Клининг</h3>
-                    <p>Жөндеуден кейінгі ең күрделі ластануларды жою, объектіні "дайын күйінде" дайындау.</p>
-                </div>
-                
-                <div class="service-card">
-                    <i class="fas fa-building"></i>
-                    <h3>Корпоративті Клининг</h3>
-                    <p>Кеңселерге, банктерге және сауда алаңдарына күнделікті қызмет көрсетудің толық кешені.</p>
-                </div>
-
-            </div>
-        </section>
-        
-        <section class="glass-section container">
-            <h2>Клиенттер Не Дейді?</h2>
-            <div class="testimonials-grid">
-                <div class="review-card">
-                    <div class="stars">★★★★★</div>
-                    <p>"Пәтер жарқырап кетті! Команда тез, өте мұқият жұмыс істейді, ал балғындық иісі ұзақ сақталады. Рахмет, CleanStar!"</p>
-                    <p class="author">— Әсел Қ., Астана қ.</p>
-                </div>
-                <div class="review-card">
-                    <div class="stars">★★★★★</div>
-                    <p>"Жөндеуден кейін тазалауға тапсырыс бердік. Нәтиже күткеннен де асып түсті. Шаң да, бояу да жоқ. Нағыз кәсіпқойлар!"</p>
-                    <p class="author">— Данияр М., Алматы қ.</p>
-                </div>
-                <div class="review-card">
-                    <div class="stars">★★★★★</div>
-                    <p>"Үздік ЭКО-құралдар! Бұл біз үшін өте маңызды болды. Бәрі таза және балалар үшін қауіпсіз. Ұсынамын!"</p>
-                    <p class="author">— Елена Р., Астана қ.</p>
+                <div class="feature-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3 id="feature-4-title">2 Города</h3>
+                    <p id="feature-4-text">Работаем в Астане и Алматы.</p>
                 </div>
             </div>
-        </section>
-    </div>
-
-    <div id="lang-en" class="lang-content">
-        <section class="hero-section">
-            <div class="container hero-flex">
-                <div class="hero-text">
-                    <h1>Perfect Cleanliness: Professional Cleaning in Astana and Almaty</h1>
-                    <p>Professional cleaning services in **Astana** and **Almaty**. We bring cleanliness that is both seen and felt.</p>
-                    <a href="tel:+77077077007" class="btn-cta"><i class="fas fa-magic"></i> Get a Sparkling Quote</a>
-                </div>
-                <div class="hero-image-mockup"></div>
-            </div>
-        </section>
-
-        <section class="glass-section container">
-            <h2>Our Services — Your Comfort</h2>
-            <div class="services-grid">
-                
-                <div class="service-card">
-                    <i class="fas fa-broom"></i>
-                    <h3>Elite Deep Cleaning</h3>
-                    <p>Detailed cleaning, including steam generator use, disinfection, and surface polishing.</p>
-                </div>
-
-                <div class="service-card">
-                    <i class="fas fa-chair"></i>
-                    <h3>Upholstery and Carpet Cleaning</h3>
-                    <p>Deep stain and odor removal, color restoration using professional equipment.</p>
-                </div>
-
-                <div class="service-card">
-                    <i class="fas fa-hard-hat"></i>
-                    <h3>Post-Construction Cleanup</h3>
-                    <p>Removal of the toughest post-renovation debris, preparing the property "turnkey".</p>
-                </div>
-                
-                <div class="service-card">
-                    <i class="fas fa-building"></i>
-                    <h3>Corporate Cleaning</h3>
-                    <p>Full complex of daily maintenance for offices, banks, and commercial spaces.</p>
-                </div>
-
-            </div>
-        </section>
-        
-        <section id="reviews-en" class="glass-section container">
-            <h2>What Clients Say?</h2>
-            <div class="testimonials-grid">
-                <div class="review-card">
-                    <div class="stars">★★★★★</div>
-                    <p>"The apartment literally sparkled! The team works fast, very carefully, and the fresh scent lasts long. Thank you, CleanStar!"</p>
-                    <p class="author">— Assel K., Astana</p>
-                </div>
-                <div class="review-card">
-                    <div class="stars">★★★★★</div>
-                    <p>"We ordered post-renovation cleaning. The result exceeded expectations. Not a speck of dust or paint stain. True professionals!"</p>
-                    <p class="author">— Daniyar M., Almaty</p>
-                </div>
-                <div class="review-card">
-                    <div class="stars">★★★★★</div>
-                    <p>"The best ECO-friendly products! This was critical for us. Everything is clean and safe for children. Highly recommend!"</p>
-                    <p class="author">— Elena R., Astana</p>
-                </div>
-            </div>
-        </section>
-    </div>
+        </div>
+    </section>
 
     <section id="contacts" class="contact-info">
         <div class="container">
-            <h2>Свяжитесь с Нами Сегодня / Contact Us Today</h2>
-            <p><strong>Мы обслуживаем:</strong> г.Астана, г.Алматы</p>
+            <h2 id="contacts-heading" style="color: white;">Свяжитесь с Нами</h2>
+            <p id="contact-cities">**Города Обслуживания:** г.Астана, г.Алматы</p>
             <div class="contact-details">
                 <p style="font-size: 1.3em;">
-                    <i class="fas fa-phone-volume"></i> 
-                    Телефон: <a href="tel:+77077077007">+7 (707) 707-70-07</a>
+                    <i class="fas fa-phone-alt"></i> 
+                    <span id="contact-phone-text">Телефон:</span> <a href="tel:+77077077007">+7 (707) 707-70-07</a>
                 </p>
                 <p>
                     <i class="fas fa-envelope"></i> 
-                    Email: <a href="mailto:premium@cleanstar.kz">premium@cleanstar.kz</a>
+                    <span id="contact-email-text">Email:</span> <a href="mailto:order@cleanstar.kz">order@cleanstar.kz</a>
                 </p>
             </div>
-            <p style="margin-top: 20px; opacity: 0.8;">© 2024 CleanStar. Все права защищены.</p>
+            <p style="margin-top: 20px; opacity: 0.8;">© 2024 CleanStar. <span id="copyright-text">Все права защищены.</span></p>
         </div>
     </section>
+</div>
     
     <a href="https://wa.me/77077077007" class="whatsapp-float" target="_blank" title="Написать в WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
     <script>
+        // Объект, хранящий все переводы
+        const translations = {
+            ru: {
+                title: "CleanStar | Премиум Клининг",
+                nav_services: "Услуги",
+                nav_features: "Почему мы",
+                nav_contacts: "Контакты",
+                hero_title: "Идеальная Чистота: Технологии и Забота",
+                hero_text: "Профессиональный клининг в Астане и Алматы. Используем инновационные методы и ЭКО-средства.",
+                hero_cta: "Заказать через WhatsApp",
+                services_heading: "Наши Технологичные Услуги",
+                service_1_title: "Глубокая Дезинфекция",
+                service_1_text: "Уничтожение 99.9% бактерий парогенераторами и УФ-лампами.",
+                service_2_title: "Очистка После Ремонта",
+                service_2_text: "Роботизированное удаление строительной пыли и сложных загрязнений.",
+                service_3_title: "ЭКО-Химчистка Мебели",
+                service_3_text: "Бережное удаление пятен гипоаллергенными биоразлагаемыми средствами.",
+                service_4_title: "Поддержание Офисов",
+                service_4_text: "Ежедневный клининг коммерческих площадей по гибкому графику.",
+                features_heading: "Преимущества CleanStar",
+                feature_1_title: "Экологичность",
+                feature_1_text: "100% безопасные ЭКО-средства.",
+                feature_2_title: "Пунктуальность",
+                feature_2_text: "Прибытие точно в оговоренное время.",
+                feature_3_title: "Страховка",
+                feature_3_text: "Полная материальная ответственность.",
+                feature_4_title: "2 Города",
+                feature_4_text: "Работаем в Астане и Алматы.",
+                contacts_heading: "Свяжитесь с Нами",
+                contact_cities: "**Города Обслуживания:** г.Астана, г.Алматы",
+                contact_phone_text: "Телефон:",
+                contact_email_text: "Email:",
+                copyright_text: "Все права защищены.",
+            },
+            kk: {
+                title: "CleanStar | Премиум Клининг",
+                nav_services: "Қызметтер",
+                nav_features: "Неліктен біз",
+                nav_contacts: "Байланыс",
+                hero_title: "Мінсіз Тазалық: Технология және Қамқорлық",
+                hero_text: "Астана мен Алматыдағы кәсіби клининг. Инновациялық әдістер мен ЭКО-құралдарды қолданамыз.",
+                hero_cta: "WhatsApp арқылы тапсырыс беру",
+                services_heading: "Біздің Технологиялық Қызметтеріміз",
+                service_1_title: "Терең Дезинфекция",
+                service_1_text: "Бу генераторларымен және УК-шамдармен бактериялардың 99.9%-ын жою.",
+                service_2_title: "Жөндеуден Кейінгі Тазалау",
+                service_2_text: "Құрылыс шаңын және күрделі ластануларды роботтандырылған жою.",
+                service_3_title: "ЭКО-Жиһазды Химиялық Тазалау",
+                service_3_text: "Гипоаллергенді биоыдырайтын құралдармен дақтарды ұқыпты кетіру.",
+                service_4_title: "Кеңселерді Ұстау",
+                service_4_text: "Коммерциялық алаңдарды икемді кесте бойынша күнделікті клининг.",
+                features_heading: "CleanStar Артықшылықтары",
+                feature_1_title: "Экологиялық тазалық",
+                feature_1_text: "100% қауіпсіз ЭКО-құралдар.",
+                feature_2_title: "Пунктуалдық",
+                feature_2_text: "Келісілген уақытта дәл келу.",
+                feature_3_title: "Сақтандыру",
+                feature_3_text: "Толық материалдық жауапкершілік.",
+                feature_4_title: "2 Қала",
+                feature_4_text: "Астана мен Алматыда жұмыс істейміз.",
+                contacts_heading: "Бізбен Байланысыңыз",
+                contact_cities: "**Қызмет көрсету қалалары:** Астана қ., Алматы қ.",
+                contact_phone_text: "Телефон:",
+                contact_email_text: "Email:",
+                copyright_text: "Барлық құқықтар қорғалған.",
+            },
+            en: {
+                title: "CleanStar | Premium Cleaning",
+                nav_services: "Services",
+                nav_features: "Why Us",
+                nav_contacts: "Contact",
+                hero_title: "Perfect Cleanliness: Technology and Care",
+                hero_text: "Professional cleaning in Astana and Almaty. We use innovative methods and ECO-friendly products.",
+                hero_cta: "Order via WhatsApp",
+                services_heading: "Our Technological Services",
+                service_1_title: "Deep Disinfection",
+                service_1_text: "Elimination of 99.9% of bacteria with steam generators and UV lamps.",
+                service_2_title: "Post-Construction Cleanup",
+                service_2_text: "Robotic removal of construction dust and complex contaminants.",
+                service_3_title: "ECO-Furniture Dry Cleaning",
+                service_3_text: "Gentle stain removal using hypoallergenic biodegradable agents.",
+                service_4_title: "Office Maintenance",
+                service_4_text: "Daily cleaning of commercial spaces on a flexible schedule.",
+                features_heading: "CleanStar Advantages",
+                feature_1_title: "Eco-Friendliness",
+                feature_1_text: "100% safe ECO-friendly products.",
+                feature_2_title: "Punctuality",
+                feature_2_text: "Arrival exactly at the agreed time.",
+                feature_3_title: "Insurance",
+                feature_3_text: "Full material responsibility.",
+                feature_4_title: "2 Cities",
+                feature_4_text: "We operate in Astana and Almaty.",
+                contacts_heading: "Contact Us",
+                contact_cities: "**Service Cities:** Astana city, Almaty city",
+                contact_phone_text: "Phone:",
+                contact_email_text: "Email:",
+                copyright_text: "All rights reserved.",
+            }
+        };
+
         function setLang(lang) {
-            // Скрытие/Отображение контента
-            document.querySelectorAll('.lang-content').forEach(el => {
-                el.classList.remove('active');
-            });
-            document.getElementById('lang-' + lang).classList.add('active');
+            const t = translations[lang];
+
+            // 1. Обновление текста по ID
+            document.getElementById('page-title').innerText = t.title;
             
-            // Активация кнопки
+            document.getElementById('nav-services').innerText = t.nav_services;
+            document.getElementById('nav-features').innerText = t.nav_features;
+            document.getElementById('nav-contacts').innerText = t.nav_contacts;
+            
+            document.getElementById('hero-title').innerText = t.hero_title;
+            document.getElementById('hero-text').innerText = t.hero_text;
+            document.getElementById('hero-cta').innerHTML = `<i class="fab fa-whatsapp"></i> ${t.hero_cta}`;
+            
+            document.getElementById('services-heading').innerText = t.services_heading;
+            document.getElementById('service-1-title').innerText = t.service_1_title;
+            document.getElementById('service-1-text').innerText = t.service_1_text;
+            document.getElementById('service-2-title').innerText = t.service_2_title;
+            document.getElementById('service-2-text').innerText = t.service_2_text;
+            document.getElementById('service-3-title').innerText = t.service_3_title;
+            document.getElementById('service-3-text').innerText = t.service_3_text;
+            document.getElementById('service-4-title').innerText = t.service_4_title;
+            document.getElementById('service-4-text').innerText = t.service_4_text;
+
+            document.getElementById('features-heading').innerText = t.features_heading;
+            document.getElementById('feature-1-title').innerText = t.feature_1_title;
+            document.getElementById('feature-1-text').innerText = t.feature_1_text;
+            document.getElementById('feature-2-title').innerText = t.feature_2_title;
+            document.getElementById('feature-2-text').innerText = t.feature_2_text;
+            document.getElementById('feature-3-title').innerText = t.feature_3_title;
+            document.getElementById('feature-3-text').innerText = t.feature_3_text;
+            document.getElementById('feature-4-title').innerText = t.feature_4_title;
+            document.getElementById('feature-4-text').innerText = t.feature_4_text;
+            
+            document.getElementById('contacts-heading').innerText = t.contacts_heading;
+            document.getElementById('contact-cities').innerHTML = t.contact_cities;
+            document.getElementById('contact-phone-text').innerText = t.contact_phone_text;
+            document.getElementById('contact-email-text').innerText = t.contact_email_text;
+            document.getElementById('copyright-text').innerText = t.copyright_text;
+
+
+            // 2. Установка активной кнопки и атрибута lang
             document.querySelectorAll('.lang-switch button').forEach(btn => {
                 btn.classList.remove('active');
             });
-            document.querySelector(`.lang-switch button[onclick*="'${lang}'"]`).classList.add('active');
-
-            // Обновление атрибута lang
+            document.getElementById(`lang-btn-${lang}`).classList.add('active');
             document.documentElement.setAttribute('lang', lang);
         }
         
